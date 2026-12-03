@@ -30,6 +30,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Optional repository variables (Settings > Secrets and variables > Actions > Variables).
+          # Empty is fine: the contact form falls back to email, the Poke counter to per-visitor.
+          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

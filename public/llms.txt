@@ -1,0 +1,30 @@
+# Mark Aukay
+
+> Web developer and AI automation specialist in Puerto Princesa City, Palawan, Philippines, and an
+> undergraduate at Fullbright College, Inc. Builds websites, AI workflow automation and ads
+> that help small businesses win more clients and do less busywork. Background in graphic
+> design and video editing.
+
+## Services
+
+- Websites and web apps: fast sites and simple systems the owner updates, for web and Android.
+- AI workflow automation: connects a business's tools and lets AI handle repetitive work such as sorting inquiries, drafting replies and building reports.
+- Advertising: ad graphics, short videos and campaigns that send the right people to the client's site.
+
+## Work
+
+- [Gideon's Photography](https://gideons-photography.netlify.app/): client site for a Puerto Princesa photography studio. Next.js, Supabase, Three.js, Netlify. The studio uploads albums and films itself through a private admin area.
+- [Duely Noted](https://github.com/kevinaukay2000-lgtm/duely-noted): student task manager for web and Android. React 19, Vite, Capacitor, localStorage. Works offline with no account.
+- Portfolio v1: 3D portfolio with a WebGL black hole. Vite, Three.js, GLSL, GitHub Actions. Lighthouse 97–99 mobile, 100 desktop.
+
+## Stack
+
+JavaScript, TypeScript, Python, Java, HTML, CSS, React, Next.js, Vite, Tailwind CSS, Motion, Three.js, Node.js, Supabase, Capacitor, Git, GitHub Actions, GitHub Pages, Netlify, Claude Code.
+
+## Contact
+
+- Email: kevinaukay2000@gmail.com
+- Site: https://kevinaukay2000-lgtm.github.io/
+- GitHub: https://github.com/kevinaukay2000-lgtm
+- LinkedIn: https://www.linkedin.com/in/mark-aukay/
+- Upwork: https://www.upwork.com/freelancers/~016edca5bcf0916879

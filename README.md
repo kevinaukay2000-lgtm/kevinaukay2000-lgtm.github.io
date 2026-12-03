@@ -1,140 +1,96 @@
-# Mark Aukay · Portfolio
+# Mark Aukay · Portfolio v2
 
-Static site built with Vite, vanilla JavaScript, Three.js (hero) and Anime.js (motion).
+One-page portfolio built with Vite, React 19, TypeScript, Tailwind CSS v4 and Motion.
+Hosted on GitHub Pages. The v1 site (Three.js stone and black hole) is kept at the git tag `v1`.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev       # local dev server at http://localhost:5173
-npm run build     # production build in /dist (also counts leftover [TODO] markers)
-npm run preview   # serve the production build at http://localhost:4173
-npm run still     # redraw the black hole's still picture (after changing its shader)
+npm run dev        # local dev server at http://localhost:5173
+npm run build      # typecheck, build to /dist, and count leftover [TODO] markers
+npm run preview    # serve the production build at http://localhost:4173
 ```
 
 ## Where things live
 
 ```
-index.html          page structure and all non-project copy (hero, about, contact)
-src/projects.js     every project card: edit this to add, remove or reorder work
-src/main.js         renders projects, phone menu, decides whether to load the 3D
-src/hero3d.js       the travelling Three.js stone (loaded lazily, only on capable devices)
-src/blackhole.frag  the black hole, drawn as a WebGL shader (its look lives here)
-src/blackhole.js    runs that shader live in the background (loaded lazily, like the stone)
-src/assets/void-still.webp  its still picture, inlined into the CSS (made by npm run still)
-scripts/still.mjs   renders that still picture from the shader with headless Chrome
-src/animations.js   Anime.js hero entrance and scroll reveals
-src/styles.css      design tokens (60/30/10 colors), glass, layout, components
-public/images/      screenshots and photos (placeholders are .svg; use .webp for real ones)
+index.html              meta tags, share preview, JSON-LD, and the no-flash theme script
+src/data/profile.ts     name, links, About card, school, certificates, "outside the code"
+src/data/projects.ts    every project: edit this to add, remove or reorder work
+src/data/experience.ts  jobs and leadership, newest first
+src/data/services.ts    what you offer, before/after, how you work
+src/data/stack.ts       tools by category (the page counts them)
+src/sections/           one file per page section
+src/components/         side rail, modals, odometer, work reel, poke, theme switch
+src/lib/                contact form and poke counter backends
+src/index.css           colors (dark + light), fonts, grain, glow
+public/                 images, résumé PDF, robots.txt, sitemap.xml, llms.txt, og-image
+supabase/pokes.sql      one-time setup for the shared Poke counter
 ```
 
-## The stone
+You should only need to touch `src/data/` for content changes.
 
-The stone docks in every element marked `data-stone-anchor` (the hero visual plus one
-empty `.stone-slot` per section). Every section after the hero opens with an empty band
-(`--band`), and the slot sits in it, so the docked stone never covers text.
+## Fill in the TODOs
 
-- **Wide screens (1024px+):** each section keeps one side free as the stone's lane
-  (`lane-left` / `lane-right` on the section, alternating). Between slots the stone
-  shatters into its 80 faces, linked by thin lines, travels down the free lane, crosses
-  sides inside the next section's band, and re-forms there. So it zigzags down the page.
-- **Phones:** no room for a lane, so the stone shatters and fades where it is, and the
-  next one assembles in its own slot. Nothing flies over the content.
+Every `[TODO: ...]` shows on the page as a yellow highlighted marker, and `npm run build`
+prints how many are left. In dev, the browser console lists them all. Today they cover your
+degree and start year at Fullbright College, the freelance start date, the student
+organization's name and years, and one line about what you do outside work.
 
-Each slot shows its own shape, set with `data-stone-shape`: `stone`, `octahedron`, `cube`,
-`pyramid`, `dodecahedron` or `ring` (default `stone`). The main shape becomes the next
-slot's shape halfway between slots. Today: hero stone, Problem octahedron, Work cube,
-Process pyramid, About dodecahedron, Contact ring.
+## Certificates
 
-**Scrolling discombobulates everything.** While you scroll, every shape breaks into its
-shards (linked by thin lines); the moment you stop, each one re-forms where it stopped.
+`certificates` in `src/data/profile.ts` is empty, so the Certificates block is hidden.
+Add one entry per finished course (issuer, name, verification link, year) and it appears
+under Education, grouped by issuer.
 
-**Small shapes.** A few smaller shapes (4 on wide screens, 3 on phones) keep the main one
-company. Each new scroll sends them to new random spots, often as a different shape. They
-only stop in free space (the top bands, the gaps between sections, the free lane, around
-the hero stone) or behind the glass cards. The cards blur whatever sits behind them, and a
-shape behind a card shows at about half strength, so the text on top stays readable.
-On phones the card blur switches on only once the shapes have loaded (`html.has-3d`).
+## Contact form
 
-To add a section: give it `lane-left` or `lane-right` (opposite to the one above it) and
-an empty `<div class="stone-slot stone-slot--left" data-stone-shape="cube" data-stone-anchor aria-hidden="true">`
-on the same side. `data-stone-anchor="0.6"` draws the shape at 60% of the slot's size.
+- **No setup:** the form opens the visitor's email app with their message filled in.
+- **Direct to your inbox:** get a free access key at https://web3forms.com, then add it as
+  the repository variable `WEB3FORMS_KEY` (Settings > Secrets and variables > Actions >
+  Variables). The key is meant to be public. For local testing, put it in `.env.local` as
+  `VITE_WEB3FORMS_KEY` (see `.env.example`).
 
-The live stone loads on the visitor's first interaction (mouse move, touch, scroll, wheel
-or key). Until then, and always for reduced-motion visitors, low-power devices and
-browsers without a GPU, the still SVG stone shows in the hero.
+Bots are filtered by a hidden `botcheck` box, and the message is capped at 5,000 characters.
 
-## The black hole
+## Poke counter
 
-Behind everything, top right: a dark shadow with a thin bright ring at its edge, a glowing
-disk crossing in front of it, the far side of that disk bent up over the top into a thin
-arc that flares out into the disk on both sides, and a thin ring under the bottom, all in
-a soft blue haze. The gas streams around the hole in long, soft streaks, faster near the
-centre. It is clean on purpose: every part is one smooth family of curves, so there are no
-gaps, seams or corners, and nothing finer than a few pixels. Drawn in the site's blues,
-never pure white, at 70% strength. Its light and haze cover a little over 40% of the
-screen (measured 41–45% on phones, tablets and desktops).
+- **No setup:** each visitor sees their own pokes, saved in their browser.
+- **Shared by everyone, per month:** run `supabase/pokes.sql` once in a Supabase project,
+  then add the repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Visitors can
+  only read the count and add to it (at most 50 per request); clicks are batched and sent
+  0.7 s after the last one, or when the page closes.
 
-- **At load:** a 2–3 KB still picture of it (`.void-still`), inlined into the CSS, so it
-  shows with the first paint and costs no request. It is opaque and drawn with screen
-  blending, because a WebP with transparency is about five times bigger.
-- **On the first interaction:** `blackhole.js` draws the shader live into `.void`, fades
-  it in over the still, then hides the still. It renders at reduced resolution (the soft,
-  blurred look is on purpose), at most 30 frames a second, and pauses while the tab is
-  hidden. With reduced motion it draws one still frame. Without WebGL, with software-only
-  WebGL, on save-data or on very low-power devices, the still picture stays.
-- **Placement** is set by `--r` (the shadow's radius), `--x` and `--y` (where the hole
-  sits) on `.void, .void-still` in `src/styles.css`, with one size for landscape screens,
-  a slightly bigger one for squarer landscape screens (4:3 to 3:2), and one for portrait
-  screens (phones, upright tablets). The box is 12 × 7 radii with the hole 9 radii from its
-  left and 3.5 from its top; `blackhole.frag` assumes the same layout.
-- **Changing the look:** edit `src/blackhole.frag`, then run `npm run still` so the still
-  picture matches the first live frame (needs Chrome; set `CHROME` to use another
-  Chromium-based browser).
+## Résumé
 
-## Glass and performance
-
-The glass is clear glassmorphism, not frosted: a see-through tint that catches light at
-the top-left, a bright 1px rim, and a light blur on wide screens only. Phones skip the
-blur and the blurred pink shadows: in testing, stacked blur, grain and glow added seconds
-of blocking time at first paint on Lighthouse's lab phone. The highlight glass (nav,
-"After" card, project cards, contact panel) has a thin pink rim with a soft glow; pink
-text carries a faint halo; the "clients" underline is a clean line with no glow.
-
-Lighthouse does not interact with the page, so its score measures the site before the 3D
-and the live black hole load. Real visitors download three.js (~135 KB gzipped) and the
-black hole (~4 KB) on their first interaction. Last check: mobile 97–99, desktop 100,
-with accessibility, best practices and SEO at 100 on both.
+`public/resume/Mark-Aukay-Resume.pdf`. Replace the file to update it; the Résumé button
+(side rail, phone menu, About) opens it in a dialog with Download and Open buttons.
+Update the PDF's Education line to Fullbright College, Inc. when you next export it.
 
 ## Colors
 
 ```
---primary   #0C0C0C  near-black, lit by glowing #000066 blue        60%
---secondary off-whites #F4F4F2 / #D8DADE / #A9AEB8 (never pure white) 30%
---accent    #FF2E97  electric pink                                   10%
+dark   canvas #0C0C0C · text #F4F4F2 / #D8DADE / #A9AEB8 · accent #FF2E97 · glow #000066
+light  canvas #F7F7F5 · text #0C0C0C / #26272C / #4B4F58 · accent #C8006A
 ```
-Pink passes WCAG AA as text on the black and blue (5.7:1 and 5.1:1). Text on pink
-buttons stays near-black: white on pink would be 3.4:1 and fail.
+Pink #FF2E97 passes WCAG AA as text on the dark canvas (5.7:1). On the light canvas it is
+darkened to #C8006A (5.3:1), because the bright pink there is only 3.2:1.
 
-## Fill in the TODOs
+## Accessibility and motion
 
-Every `[TODO: ...]` shows on the page as a highlighted marker, and `npm run build`
-prints how many are left. In dev, the browser console lists them all.
-
-## Adding a project
-
-Copy one object in `src/projects.js`, change the text, drop screenshots into
-`public/images/` and point `visual.desktop.src` / `visual.mobile.src` at them.
-Screenshot sizes: desktop 1200×750, phone 400×866, WebP.
+Skip link, labelled icon buttons, keyboard dialogs (focus stays inside, Escape closes,
+arrow keys move the project pictures), and every animation follows the visitor's
+reduce-motion setting. The work reel starts paused for those visitors.
 
 ## Deploy
 
-Live at **https://kevinaukay2000-lgtm.github.io/** (GitHub Pages, repository
-`kevinaukay2000-lgtm/kevinaukay2000-lgtm.github.io`). Every push to `main` rebuilds and
-publishes the site automatically (`.github/workflows/deploy.yml`); the repository's
-Pages source is set to "GitHub Actions". To publish a change: commit it and `git push`.
+Live at **https://kevinaukay2000-lgtm.github.io/** (GitHub Pages). Every push to `main`
+rebuilds and publishes the site (`.github/workflows/deploy.yml`). This redesign lives on
+the `redesign/v2` branch until it is merged into `main`.
 
-Other hosts work too. Vercel: import the repo, framework preset "Vite", build
-`npm run build`, output `dist`. Netlify: build command `npm run build`, publish
-directory `dist`. If the address changes, update the 4 `kevinaukay2000-lgtm.github.io`
-links at the top of `index.html` (canonical and share-preview tags).
+Before merging, push the v1 tag so the "Portfolio v1" project's code link works:
+
+```bash
+git push origin v1
+```

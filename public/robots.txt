@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://kevinaukay2000-lgtm.github.io/sitemap.xml

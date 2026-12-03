@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+/* ==========================================================================
+   Mark Aukay · portfolio v2
+   Color system, 60 / 30 / 10, carried over from v1:
+     60% canvas   near-black #0C0C0C lit by a #000066 blue glow (dark theme)
+     30% text     off-whites, never pure white
+     10% accent   electric pink #FF2E97: CTAs, labels, the active nav item
+   Pink passes WCAG AA as text on the dark canvas (5.7:1). On the light theme
+   it darkens to #C8006A (5.3:1 on #F7F7F5), because #FF2E97 there is only 3.2:1.
+   ========================================================================== */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-canvas-2: var(--canvas-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-glow: var(--glow);
+}
+
+/* Light theme */
+:root {
+  --rail: 15rem;
+  --canvas: #f7f7f5;
+  --canvas-2: #fbfbfa;
+  --surface: #efefec;
+  --surface-2: #e6e6e2;
+  --line: rgba(12, 12, 12, 0.1);
+  --fg: #0c0c0c;
+  --fg-2: #26272c;
+  --muted: #4b4f58;
+  --faint: #626772;
+  --accent: #c8006a;
+  --accent-fg: #fbfbfa;
+  --accent-soft: rgba(200, 0, 106, 0.08);
+  --glow: rgba(70, 70, 200, 0.1);
+}
+
+/* Dark theme (default) */
+.dark {
+  --canvas: #0c0c0c;
+  --canvas-2: #111115;
+  --surface: #15151b;
+  --surface-2: #1c1c24;
+  --line: rgba(244, 244, 242, 0.1);
+  --fg: #f4f4f2;
+  --fg-2: #d8dade;
+  --muted: #a9aeb8;
+  --faint: #81868f;
+  --accent: #ff2e97;
+  --accent-fg: #0c0c0c;
+  --accent-soft: rgba(255, 46, 151, 0.12);
+  --glow: rgba(0, 0, 102, 0.55);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--fg);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 1.5rem;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* The light behind everything: the v1 blue glow, top right, and a faint pink pool bottom left. */
+  .backdrop {
+    background:
+      radial-gradient(55% 45% at 88% -5%, var(--glow), transparent 70%),
+      radial-gradient(35% 35% at 0% 105%, var(--accent-soft), transparent 70%);
+  }
+
+  /* Film grain over the backdrop. Tiny inline SVG, no request. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Buttons and chips sink a little when pressed. */
+  .pressable {
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 150ms;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  /* A bright 1px top edge, so cards catch light like the v1 glass. */
+  .card-edge {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* [TODO: ...] markers: unfinished content shows up on the page, so it can't ship unnoticed. */
+  .todo {
+    background: rgba(255, 214, 10, 0.18);
+    color: inherit;
+    outline: 1px dashed rgba(255, 214, 10, 0.8);
+    border-radius: 4px;
+    padding: 0 0.25em;
+  }
+
+  /* The hero underline, kept from v1. */
+  .underline-accent {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 94%;
+    background-size: 100% 0.09em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable:active {
+    transform: none;
+  }
+}
