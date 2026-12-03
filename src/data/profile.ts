@@ -14,7 +14,7 @@ export const profile = {
   location: 'Puerto Princesa City, Palawan, Philippines',
   city: 'Puerto Princesa City, Palawan',
   email: 'kevinaukay2000@gmail.com',
-  site: 'https://kevinaukay2000-lgtm.github.io/',
+  site: 'https://mark-aukay.vercel.app/',
   resume: '/resume/Mark-Aukay-Resume.pdf',
   resumeFile: 'Mark-Aukay-Resume.pdf',
   portrait: {

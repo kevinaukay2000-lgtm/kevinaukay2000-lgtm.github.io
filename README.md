@@ -83,12 +83,13 @@ reduce-motion setting. The work reel starts paused for those visitors.
 
 ## Deploy
 
-Live at **https://kevinaukay2000-lgtm.github.io/** (GitHub Pages). Every push to `main`
-rebuilds and publishes the site (`.github/workflows/deploy.yml`). This redesign lives on
-the `redesign/v2` branch until it is merged into `main`.
-
-Before merging, push the v1 tag so the "Portfolio v1" project's code link works:
+Live at **https://mark-aukay.vercel.app/** (Vercel, project `mark-aukay`). To publish
+a new version from this folder:
 
 ```bash
-git push origin v1
+npx vercel deploy --prod
 ```
+
+The old v1 site is still on GitHub Pages at https://kevinaukay2000-lgtm.github.io/, rebuilt
+on every push to `main` (`.github/workflows/deploy.yml`). This redesign lives on the
+`redesign/v2` branch, so merging it into `main` would also replace the GitHub Pages site.

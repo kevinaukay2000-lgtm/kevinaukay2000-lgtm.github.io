@@ -24,7 +24,7 @@ JavaScript, TypeScript, Python, Java, HTML, CSS, React, Next.js, Vite, Tailwind 
 ## Contact
 
 - Email: kevinaukay2000@gmail.com
-- Site: https://kevinaukay2000-lgtm.github.io/
+- Site: https://mark-aukay.vercel.app/
 - GitHub: https://github.com/kevinaukay2000-lgtm
 - LinkedIn: https://www.linkedin.com/in/mark-aukay/
 - Upwork: https://www.upwork.com/freelancers/~016edca5bcf0916879
