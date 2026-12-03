@@ -90,6 +90,8 @@ a new version from this folder:
 npx vercel deploy --prod
 ```
 
-The old v1 site is still on GitHub Pages at https://kevinaukay2000-lgtm.github.io/, rebuilt
-on every push to `main` (`.github/workflows/deploy.yml`). This redesign lives on the
-`redesign/v2` branch, so merging it into `main` would also replace the GitHub Pages site.
+The same site is also on GitHub Pages at https://kevinaukay2000-lgtm.github.io/, rebuilt
+on every push to `main` (`.github/workflows/deploy.yml`).
+
+The old v1 site stays online at https://mark-aukay-v1.vercel.app/ (Vercel project
+`mark-aukay-v1`, built from the `v1` tag).
