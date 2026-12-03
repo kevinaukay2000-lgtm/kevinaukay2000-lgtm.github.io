@@ -9,7 +9,7 @@
 export const profile = {
   name: 'Mark Aukay',
   initials: 'MA',
-  role: 'Web · AI automation · Ads',
+  role: 'Web & systems · AI automation · Ads',
   tagline: "Designer's eye, developer's hands.",
   location: 'Puerto Princesa City, Palawan, Philippines',
   city: 'Puerto Princesa City, Palawan',
@@ -26,7 +26,7 @@ export const profile = {
   },
   /** Shown in the hero under "Currently". */
   current: [
-    { role: 'Freelance developer', org: 'Websites, AI automation & ads' },
+    { role: 'Freelance web & system developer', org: 'Websites, AI automation & ads' },
     { role: 'Undergraduate', org: 'Fullbright College, Inc.' },
   ],
 };
@@ -43,11 +43,11 @@ export const socials: { label: string; href: string; icon: SocialIcon }[] = [
 
 export const about = {
   paragraphs: [
-    "I'm Mark Aukay, a web and frontend developer in Puerto Princesa City, Palawan, and an undergraduate at Fullbright College, Inc. I started in graphic design and video editing, so I care how a site looks as much as how it works.",
+    "I'm Mark Aukay, a web and system developer in Puerto Princesa City, Palawan, and an undergraduate at Fullbright College, Inc. I started in graphic design and video editing, so I care how a site looks as much as how it works.",
     'Now I help small businesses grow on three fronts: websites that turn visitors into clients, AI automations that take repetitive work off their hands, and ads that bring the right people in.',
   ],
   facts: [
-    { label: 'role', value: 'Freelance developer' },
+    { label: 'role', value: 'Freelance web & system developer' },
     { label: 'focus', value: 'Websites, AI workflow automation, advertising' },
     { label: 'stack', value: 'React · TypeScript · Python · Supabase' },
     { label: 'school', value: 'Fullbright College, Inc. (undergraduate)' },

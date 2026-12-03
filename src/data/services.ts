@@ -13,7 +13,7 @@ export const services: { icon: ServiceIcon; title: string; text: string }[] = [
   {
     icon: 'workflow',
     title: 'AI workflow automation',
-    text: 'Connect the tools you already use and let AI handle the repetitive work, like sorting inquiries, drafting replies and building reports.',
+    text: 'Connect the tools you already use and let AI handle the repetitive work, like sorting inquiries, drafting replies and building reports. Bookings run on their own too: clients pick a time, and confirmations and reminders go out automatically.',
   },
   {
     icon: 'megaphone',

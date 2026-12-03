@@ -11,7 +11,7 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    role: 'Freelance Web Developer',
+    role: 'Freelance Web & System Developer',
     org: 'Self-employed · Upwork and direct clients',
     place: 'Puerto Princesa City, Palawan · Remote',
     start: 'November 2025',

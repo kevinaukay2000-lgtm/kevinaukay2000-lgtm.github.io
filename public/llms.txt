@@ -1,6 +1,6 @@
 # Mark Aukay
 
-> Web developer and AI automation specialist in Puerto Princesa City, Palawan, Philippines, and an
+> Web and system developer and AI automation specialist in Puerto Princesa City, Palawan, Philippines, and an
 > undergraduate at Fullbright College, Inc. Builds websites, AI workflow automation and ads
 > that help small businesses win more clients and do less busywork. Background in graphic
 > design and video editing.
@@ -8,7 +8,7 @@
 ## Services
 
 - Websites and web apps: fast sites and simple systems the owner updates, for web and Android.
-- AI workflow automation: connects a business's tools and lets AI handle repetitive work such as sorting inquiries, drafting replies and building reports.
+- AI workflow automation: connects a business's tools and lets AI handle repetitive work such as sorting inquiries, drafting replies and building reports, plus automated booking with confirmations and reminders.
 - Advertising: ad graphics, short videos and campaigns that send the right people to the client's site.
 
 ## Work
