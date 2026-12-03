@@ -15,7 +15,7 @@
 
 - [Gideon's Photography](https://gideons-photography.netlify.app/): client site for a Puerto Princesa photography studio. Next.js, Supabase, Three.js, Netlify. The studio uploads albums and films itself through a private admin area.
 - [Duely Noted](https://github.com/kevinaukay2000-lgtm/duely-noted): student task manager for web and Android. React 19, Vite, Capacitor, localStorage. Works offline with no account.
-- Portfolio v1: 3D portfolio with a WebGL black hole. Vite, Three.js, GLSL, GitHub Actions. Lighthouse 97–99 mobile, 100 desktop.
+- [Portfolio v1](https://mark-aukay-v1.vercel.app/): 3D portfolio with a WebGL black hole. Vite, Three.js, GLSL, GitHub Actions. Lighthouse 97–99 mobile, 100 desktop.
 
 ## Stack
 

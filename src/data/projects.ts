@@ -161,8 +161,9 @@ const all: Project[] = [
       'Built and published to GitHub Pages by GitHub Actions on every push.',
     ],
     tech: ['Vite', 'JavaScript', 'Three.js', 'GLSL', 'Anime.js', 'GitHub Actions'],
-    // Push the v1 tag once (git push origin v1) so this link works.
+    // The live copy is the v1 tag deployed to Vercel as its own project, mark-aukay-v1.
     links: [
+      { label: 'Visit the live site', href: 'https://mark-aukay-v1.vercel.app/' },
       {
         label: 'See the code',
         href: 'https://github.com/kevinaukay2000-lgtm/kevinaukay2000-lgtm.github.io/tree/v1',
