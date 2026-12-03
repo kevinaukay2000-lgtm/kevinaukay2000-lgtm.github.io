@@ -1,4 +1,4 @@
-/** Work and leadership, newest first. The list on the page is numbered from the oldest. */
+/** Work history, newest first. The list on the page is numbered from the oldest. */
 
 export type Job = {
   role: string;
@@ -21,13 +21,5 @@ export const experience: Job[] = [
       'Run each project in three steps: agree on what the site must do, build it with a live preview link, then launch it on the client’s domain and show them how to update it.',
       'Offer websites, AI workflow automation and advertising to local businesses and to remote clients on Upwork.',
     ],
-  },
-  {
-    role: 'Student Organization Chairman',
-    org: '[TODO: organization name]',
-    place: '[TODO: school or place]',
-    start: '[TODO: start year]',
-    end: '[TODO: end year]',
-    points: ['Led projects, communicated with the team and met deadlines.'],
   },
 ];

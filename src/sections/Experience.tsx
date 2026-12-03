@@ -7,11 +7,14 @@ export function Experience() {
   const [n, setN] = useState(0);
   const job = experience[n];
   const total = experience.length;
+  const tabs = total > 1;
 
   return (
     <Section id="experience" eyebrow="Where I've worked" title="Experience.">
       <Reveal>
-        <div className="grid gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-10">
+        <div className={tabs ? 'grid gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-10' : ''}>
+          {/* With one job there is nothing to switch between, so the tab list is left out. */}
+          {tabs && (
           <div role="tablist" aria-label="Roles" aria-orientation="vertical" className="flex gap-2 overflow-x-auto md:flex-col">
             {experience.map((j, i) => {
               const on = i === n;
@@ -39,8 +42,14 @@ export function Experience() {
               );
             })}
           </div>
+          )}
 
-          <div id="job-panel" role="tabpanel" aria-labelledby={`job-tab-${n}`} className="min-h-[16rem]">
+          <div
+            id="job-panel"
+            role={tabs ? 'tabpanel' : undefined}
+            aria-labelledby={tabs ? `job-tab-${n}` : undefined}
+            className={tabs ? 'min-h-[16rem]' : ''}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={n}

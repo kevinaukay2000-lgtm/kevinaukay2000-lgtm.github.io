@@ -44,7 +44,7 @@ export const socials: { label: string; href: string; icon: SocialIcon }[] = [
 export const about = {
   paragraphs: [
     "I'm Mark Aukay, a web and frontend developer in Puerto Princesa City, Palawan, and an undergraduate at Fullbright College, Inc. I started in graphic design and video editing, so I care how a site looks as much as how it works.",
-    'Now I help small businesses grow on three fronts: websites that turn visitors into clients, AI automations that take repetitive work off their hands, and ads that bring the right people in. As a former Student Organization Chairman, I learned to lead a team and deliver what I promise.',
+    'Now I help small businesses grow on three fronts: websites that turn visitors into clients, AI automations that take repetitive work off their hands, and ads that bring the right people in.',
   ],
   facts: [
     { label: 'role', value: 'Freelance developer' },
@@ -53,7 +53,6 @@ export const about = {
     { label: 'school', value: 'Fullbright College, Inc. (undergraduate)' },
     { label: 'location', value: 'Puerto Princesa City, Palawan' },
     { label: 'background', value: 'Graphic design and video editing' },
-    { label: 'leadership', value: 'Former Student Organization Chairman' },
     { label: 'languages', value: 'English, Filipino' },
   ],
 };
@@ -69,9 +68,9 @@ export type Education = {
 export const education: Education[] = [
   {
     school: 'Fullbright College, Inc.',
-    program: '[TODO: your degree, e.g. Bachelor of Science in Information Technology]',
+    program: 'Bachelor of Science in Information Technology',
     status: 'Undergraduate',
-    years: '[TODO: start year] – present',
+    years: 'In progress',
     place: 'Puerto Princesa City, Palawan',
   },
 ];
@@ -91,5 +90,4 @@ export type Certificate = {
  */
 export const certificates: Certificate[] = [];
 
-export const outside =
-  "When I'm not building sites, I'm usually designing graphics or editing video, the work I started in before I ever wrote code. [TODO: one line on what you do to switch off, e.g. games, sports, music or time with family]";
+export const outside = "When I'm not working, I'm spending time with my partner or playing games.";

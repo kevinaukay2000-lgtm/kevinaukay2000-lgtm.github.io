@@ -18,7 +18,7 @@ npm run preview    # serve the production build at http://localhost:4173
 index.html              meta tags, share preview, JSON-LD, and the no-flash theme script
 src/data/profile.ts     name, links, About card, school, certificates, "outside the code"
 src/data/projects.ts    every project: edit this to add, remove or reorder work
-src/data/experience.ts  jobs and leadership, newest first
+src/data/experience.ts  jobs, newest first
 src/data/services.ts    what you offer, before/after, how you work
 src/data/stack.ts       tools by category (the page counts them)
 src/sections/           one file per page section
@@ -34,9 +34,7 @@ You should only need to touch `src/data/` for content changes.
 ## Fill in the TODOs
 
 Every `[TODO: ...]` shows on the page as a yellow highlighted marker, and `npm run build`
-prints how many are left. In dev, the browser console lists them all. Today they cover your
-degree and start year at Fullbright College, the freelance start date, the student
-organization's name and years, and one line about what you do outside work.
+prints how many are left. In dev, the browser console lists them all. None are left today.
 
 ## Certificates
 
